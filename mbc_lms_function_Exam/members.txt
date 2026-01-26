@@ -1,0 +1,5 @@
+qwe|2222|김수빈|user|False
+kkw|1234|김기원|admin|True
+lhj|4321|임효정|manager|True
+ㅂㅈㄷ|1234|김수빈|user|True
+qwer|1111|qe|user|False

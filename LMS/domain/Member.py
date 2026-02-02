@@ -1,28 +1,27 @@
-
 class Member:
-    def __init__(self, uid, pw, name, role = "user", active = True):
+    def __init__ (self, id, uid, pw, name, role="user", active=True):
+        self.id = id
         self.uid = uid
         self.pw = pw
         self.name = name
         self.role = role
         self.active = active
 
-    def __str__(self):
-        status = "활성" if self.active else "비활성"
-        return f"{self.uid}|{self.name}|{self.role}|{status}"
+    @classmethod
+    def from_db(cls, row : dict): # db에서 가져온 딕셔너리를 member 객체로 바꾼다.
+        #            row: db에서 가져온 한 줄 데이터
+        #            row : dict -> row는 딕셔너리
+        if not row:      # 값이 없으면
+            return None  # None으로 처리
 
-    def to_line(self):
-        return f"{self.uid}|{self.pw}|{self.name}|{self.role}|{self.active}"
-
-    @staticmethod
-    def from_line(line:str):
-        uid, pw, name, role, active = line.split("|")
-        return Member(
-            uid = uid,
-            pw = pw,
-            name = name,
-            role = role,
-            active = (active == "True")
+        return cls(     # db에서 가져온 값들을 하나씩 꺼내서 Member를 새로 만들어라
+            id = row.get("id"),
+            uid = row.get("uid"),
+            pw = row.get("pw"),
+            name = row.get("name"),
+            role = row.get("role"),
+            active = bool(row.get("active"))
+            #        bool: 1->True | 0->False로 바꿔준다.
         )
 
     def is_admin(self):
@@ -30,4 +29,3 @@ class Member:
 
     def is_member(self):
         return self.role == "member"
-
